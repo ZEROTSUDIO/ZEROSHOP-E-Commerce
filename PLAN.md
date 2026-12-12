@@ -13,6 +13,7 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 - **Styling:** Tailwind CSS v4 + ZeroShop design tokens (`src/app/globals.css`)
 - **Typography:** `Anton` (Display), `Space Mono` (Telemetry/Prices/Buttons/Badges), `Archivo` (Body) via `next/font/google`
 - **Backend & Database:** Supabase (`@supabase/supabase-js`, `@supabase/ssr`)
+- **Payments:** Midtrans Snap (**Sandbox** mode — `https://app.sandbox.midtrans.com`)
 - **Icons:** `lucide-react`
 
 ### Design System Rules
@@ -30,7 +31,7 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 2. **`products`** — `id`, `slug`, `sku`, `name`, `category` (`tees | hoodies | mousepads | keychains`), `description`, `price_cents`, `compare_at_cents`, `status` (`active | draft | archived`), `badge` (`new | sale | low_stock | sold_out | limited | null`), `featured`, `drop_id`, `tags`, `image_urls`, `created_at`
 3. **`product_variants`** — `id`, `product_id`, `sku`, `color_name`, `color_hex`, `size`, `variant_label`, `stock_on_hand`, `stock_reserved`
 4. **`promos`** — `id`, `code`, `description`, `discount_type` (`percent | fixed | free_shipping`), `discount_value`, `min_order_cents`, `max_uses`, `uses_count`, `vip_only`, `status` (`active | scheduled | expired`), `expires_at`
-5. **`orders`** — `id`, `order_code` (`#ZS-10482`), `email`, `customer_name`, `shipping_address` (jsonb), `shipping_method`, `shipping_cents`, `subtotal_cents`, `discount_cents`, `promo_code`, `total_cents`, `payment_method`, `status` (`paid | processing | shipped | delivered | cancelled`), `tracking_number`, `carrier`, `created_at`
+5. **`orders`** — `id`, `order_code` (`#ZS-10482`), `email`, `customer_name`, `shipping_address` (jsonb), `shipping_method`, `shipping_cents`, `subtotal_cents`, `discount_cents`, `promo_code`, `total_cents`, `payment_method`, `payment_status` (`pending | paid | failed | expired | refunded`), `midtrans_order_id`, `midtrans_transaction_id`, `midtrans_snap_token`, `status` (`pending_payment | paid | processing | shipped | delivered | cancelled`), `tracking_number`, `carrier`, `created_at`
 6. **`order_items`** — `id`, `order_id`, `product_id`, `variant_id`, `title`, `variant_label`, `unit_price_cents`, `quantity`
 7. **`profiles`** — `id` (references `auth.users`), `email`, `full_name`, `role` (`customer | admin`), `segment` (`new | repeat | vip`), `created_at`
 
@@ -53,8 +54,13 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 - **`/shop` (Product Listing):** Left filter sidebar (category, size, color, price range, in-stock), sort dropdown, 3-col grid, pagination (URL query params).
 - **`/products/[slug]` (Product Detail):** Image gallery + thumbnails, title/rating/price/sale price, color swatches, size/variant selector, live stock status, Qty + Add to Cart + wishlist, accordions (Details, Shipping, Returns), "You may also like" row, mobile sticky Add-to-Cart bar.
 - **`/cart` (Cart Page):** Line items table, `ZERO10` promo validation against Supabase, sticky Order Summary.
-- **`/checkout` (1-Page Checkout):** Simplified secure header, `01 Contact`, `02 Shipping Address`, `03 Shipping Method` (Standard $5 / Free >$50, Express $15), `04 Payment` (simulated Card & E-Wallet), creates real order in Supabase.
-- **`/orders/[code]` (Order Success):** Confirmation badge + tilted `THANK YOU!` tape, `#ZS-xxxxx` order summary, Continue Shopping CTA.
+- **`/checkout` (1-Page Checkout):** Simplified secure header, `01 Contact`, `02 Shipping Address`, `03 Shipping Method` (Standard $5 / Free >$50, Express $15), `04 Payment` (**Midtrans Snap Sandbox** — triggers Snap popup supporting Sandbox Card, Virtual Account, QRIS, and GoPay).
+- **`/orders/[code]` (Order Success / Payment Status):** Confirmation badge + tilted `THANK YOU!` tape, `#ZS-xxxxx` order summary, live payment status (`pending` / `paid`), retry payment button if pending, Continue Shopping CTA.
+
+### Midtrans Sandbox Payment Flow (`src/app/api/`)
+- **`POST /api/checkout/midtrans`:** Validates cart items & promo against Supabase, inserts the order as `pending_payment`, converts total to integer IDR for Midtrans `gross_amount` (using a configurable sandbox FX rate, or direct IDR), calls Midtrans Sandbox Snap API (`https://app.sandbox.midtrans.com/snap/v1/transactions`) with `MIDTRANS_SERVER_KEY`, saves `midtrans_snap_token`, and returns `{ token, order_code }` to open `window.snap.pay(token)`.
+- **`POST /api/webhooks/midtrans`:** Receives Midtrans payment notifications, verifies `SHA-512(order_id + status_code + gross_amount + MIDTRANS_SERVER_KEY)` signature, updates `payment_status` & `status` (`capture`/`settlement` -> `paid`, `expire`/`cancel`/`deny` -> `cancelled`), and deducts `product_variants` stock on settlement.
+- **Env Vars:** `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY`, `MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION=false`.
 
 ---
 
@@ -74,6 +80,6 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 - [x] **M0:** FigCraft UI mockups (Storefront Desktop + Mobile + Admin Dashboard)
 - [x] **M1:** Next.js + Tailwind + Supabase client scaffold, `PLAN.md`, GitHub repo init & push
 - [ ] **M2:** Apply Supabase SQL migrations, RLS policies, and seed data to `ZEROSHOP` project
-- [ ] **M3:** Build reusable UI primitives & Storefront pages (`/`, `/shop`, `/products/[slug]`, Cart Drawer, `/cart`, `/checkout`, `/orders/[code]`)
+- [ ] **M3:** Build reusable UI primitives, Storefront pages (`/`, `/shop`, `/products/[slug]`, Cart Drawer, `/cart`, `/checkout`, `/orders/[code]`), and Midtrans Sandbox Snap checkout + webhook routes
 - [ ] **M4:** Build Admin Dashboard pages (`/admin`, `/admin/products`, `/admin/products/[id]`, `/admin/orders`, `/admin/drops`, `/admin/customers`)
-- [ ] **M5:** End-to-end verification (browse -> add to cart -> checkout -> view order in Admin -> mark shipped)
+- [ ] **M5:** End-to-end verification (browse -> add to cart -> Midtrans Sandbox checkout & webhook -> view paid order in Admin -> mark shipped)
