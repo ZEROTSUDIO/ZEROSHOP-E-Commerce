@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core Zerotsu + ZeroShop Commerce Palette */
+  --color-paper: #ffffff;
+  --color-paper-dim: #f4f1fa;
+  --color-ink: #0a090d;
+  --color-ink-soft: #4b4556;
+  --color-annot: #8c849b;
+  --color-obsidian: #0a0812;
+  --color-midnight: #140c24;
+  --color-midnight-border: #38225c;
+
+  --color-violet: #7c3aed;
+  --color-violet-deep: #5b1aa0;
+  --color-lilac: #c06bf0;
+  --color-lavender: #ddd6fe;
+
+  --color-sale: #e11d48;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-img-placeholder: #d9d9d9;
+
+  /* Typography */
+  --font-display: var(--font-display), "Anton", sans-serif;
+  --font-mono: var(--font-mono), "Space Mono", monospace;
+  --font-body: var(--font-body), "Archivo", sans-serif;
+
+  /* Zero-Blur Mechanical Shadows */
+  --shadow-ink-sm: 4px 4px 0 #0a090d;
+  --shadow-ink-md: 6px 6px 0 #0a090d;
+  --shadow-ink-lg: 8px 8px 0 #0a090d;
+  --shadow-violet-md: 6px 6px 0 #7c3aed;
+}
