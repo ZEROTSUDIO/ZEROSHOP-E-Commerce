@@ -79,7 +79,7 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 ## 5. Build Milestones
 - [x] **M0:** FigCraft UI mockups (Storefront Desktop + Mobile + Admin Dashboard)
 - [x] **M1:** Next.js + Tailwind + Supabase client scaffold, `PLAN.md`, GitHub repo init & push
-- [ ] **M2:** Apply Supabase SQL migrations, RLS policies, and seed data to `ZEROSHOP` project
+- [x] **M2:** Apply Supabase SQL migrations, RLS policies, and seed data to `ZEROSHOP` project
 - [ ] **M3:** Build reusable UI primitives, Storefront pages (`/`, `/shop`, `/products/[slug]`, Cart Drawer, `/cart`, `/checkout`, `/orders/[code]`), and Midtrans Sandbox Snap checkout + webhook routes
 - [ ] **M4:** Build Admin Dashboard pages (`/admin`, `/admin/products`, `/admin/products/[id]`, `/admin/orders`, `/admin/drops`, `/admin/customers`)
 - [ ] **M5:** End-to-end verification (browse -> add to cart -> Midtrans Sandbox checkout & webhook -> view paid order in Admin -> mark shipped)
