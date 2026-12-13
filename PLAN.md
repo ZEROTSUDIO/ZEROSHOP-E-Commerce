@@ -83,7 +83,7 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 - [ ] **M3:** Storefront & Midtrans Sandbox Checkout
   - [x] **M3.1 — Foundation, Store Shell & Cart Drawer:** ZeroShop UI primitives, product artwork/helpers, `CartProvider` (`localStorage`), slide-over Cart Drawer, Announcement Bar, responsive Header + Footer (`src/app/(store)/layout.tsx`)
   - [x] **M3.2 — Home Page (`/`):** Diagonal split Hero (`NEW DROP 01`, tilted card + washi tape), Category tiles, New Arrivals grid, Obsidian Limited Drop countdown strip, Best Sellers grid, Lilac Newsletter bar (wired to Supabase)
-  - [ ] **M3.3 — Shop / Catalog (`/shop`):** Filter sidebar (category, size, color, price, in-stock), sort dropdown, URL query param sync, 3-col grid & pagination
+  - [x] **M3.3 — Shop / Catalog (`/shop`):** Filter sidebar (category, size, color, price, in-stock), sort dropdown, URL query param sync, 3-col grid & pagination
   - [ ] **M3.4 — Product Detail (`/products/[slug]`):** Gallery + thumbnails, color swatches, size/variant stock selector, Qty + Add to Cart + wishlist, Details/Shipping/Returns accordions, related items, mobile sticky ATC bar
   - [ ] **M3.5 — Cart Page (`/cart`):** Line items table, quantity/remove controls, live promo code validation (`ZERO10`, `DROP01VIP`), sticky Order Summary
   - [ ] **M3.6 — Checkout (`/checkout`), Midtrans Sandbox Snap & Order Status (`/orders/[code]`):** 1-page checkout, `POST /api/checkout/midtrans`, `POST /api/webhooks/midtrans` (SHA-512 verification + atomic stock deduction), and `/orders/[code]` live status + retry payment
