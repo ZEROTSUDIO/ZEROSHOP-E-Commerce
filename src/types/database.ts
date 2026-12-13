@@ -24,16 +24,16 @@ export type OrderStatus =
 export type UserRole = "customer" | "admin";
 export type CustomerSegment = "new" | "repeat" | "vip";
 
-export interface ShippingAddress {
+export type ShippingAddress = {
   line1: string;
   line2?: string;
   city: string;
   state: string;
   postal_code: string;
   country: string;
-}
+};
 
-export interface Profile {
+export type Profile = {
   id: string;
   email: string;
   full_name: string | null;
@@ -41,9 +41,9 @@ export interface Profile {
   segment: CustomerSegment;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface Drop {
+export type Drop = {
   id: number;
   slug: string;
   name: string;
@@ -55,9 +55,9 @@ export interface Drop {
   sold_units: number;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface Product {
+export type Product = {
   id: number;
   slug: string;
   sku: string;
@@ -77,9 +77,9 @@ export interface Product {
   reviews_count: number;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface ProductVariant {
+export type ProductVariant = {
   id: number;
   product_id: number;
   sku: string;
@@ -91,13 +91,13 @@ export interface ProductVariant {
   stock_reserved: number;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface ProductWithVariants extends Product {
+export type ProductWithVariants = Product & {
   product_variants: ProductVariant[];
-}
+};
 
-export interface Promo {
+export type Promo = {
   id: number;
   code: string;
   description: string;
@@ -111,16 +111,16 @@ export interface Promo {
   expires_at: string | null;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface Order {
+export type Order = {
   id: number;
   order_code: string;
   user_id: string | null;
   email: string;
   customer_name: string;
   phone: string | null;
-  shipping_address: ShippingAddress;
+  shipping_address: Json;
   shipping_method: ShippingMethod;
   shipping_cents: number;
   subtotal_cents: number;
@@ -141,9 +141,9 @@ export interface Order {
   notes: string | null;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface OrderItem {
+export type OrderItem = {
   id: number;
   order_id: number;
   product_id: number | null;
@@ -153,19 +153,19 @@ export interface OrderItem {
   unit_price_cents: number;
   quantity: number;
   created_at: string;
-}
+};
 
-export interface OrderWithItems extends Order {
+export type OrderWithItems = Order & {
   order_items: OrderItem[];
-}
+};
 
-export interface NewsletterSubscriber {
+export type NewsletterSubscriber = {
   id: number;
   email: string;
   created_at: string;
-}
+};
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       profiles: {
@@ -325,7 +325,7 @@ export interface Database {
           email: string;
           customer_name: string;
           phone?: string | null;
-          shipping_address?: ShippingAddress;
+          shipping_address?: Json;
           shipping_method?: ShippingMethod;
           shipping_cents?: number;
           subtotal_cents: number;
@@ -350,7 +350,7 @@ export interface Database {
           email?: string;
           customer_name?: string;
           phone?: string | null;
-          shipping_address?: ShippingAddress;
+          shipping_address?: Json;
           shipping_method?: ShippingMethod;
           shipping_cents?: number;
           subtotal_cents?: number;
@@ -424,7 +424,9 @@ export interface Database {
         Relationships: [];
       };
     };
-    Views: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
     Functions: {
       finalize_midtrans_order_payment: {
         Args: {
@@ -435,7 +437,11 @@ export interface Database {
         Returns: boolean;
       };
     };
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
-}
+};

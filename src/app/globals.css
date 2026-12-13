@@ -32,3 +32,46 @@
   --shadow-ink-lg: 8px 8px 0 #0a090d;
   --shadow-violet-md: 6px 6px 0 #7c3aed;
 }
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: #c06bf0;
+    color: #0a090d;
+  }
+}
+
+/* Zerotsudios UI mechanical utility helpers */
+.zs-shadow-sm {
+  box-shadow: 4px 4px 0 #0a090d;
+}
+
+.zs-shadow-md {
+  box-shadow: 6px 6px 0 #0a090d;
+}
+
+.zs-shadow-lg {
+  box-shadow: 8px 8px 0 #0a090d;
+}
+
+.zs-shadow-violet {
+  box-shadow: 6px 6px 0 #7c3aed;
+}
+
+.zs-split-hero {
+  clip-path: polygon(0 0, 62% 0, 48% 100%, 0% 100%);
+}
+
+.zs-card-tilty {
+  transform: rotate(var(--r, 1.8deg));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zs-card-tilty:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.01);
+  box-shadow: 10px 10px 0 #0a090d;
+}
