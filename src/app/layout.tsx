@@ -5,19 +5,19 @@ import "./globals.css";
 const anton = Anton({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-anton",
 });
 
 const spaceMono = Space_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-space-mono",
 });
 
 const archivo = Archivo({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-archivo",
 });
 
 export const metadata: Metadata = {

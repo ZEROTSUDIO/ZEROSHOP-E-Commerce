@@ -22,9 +22,9 @@
   --color-img-placeholder: #d9d9d9;
 
   /* Typography */
-  --font-display: var(--font-display), "Anton", sans-serif;
-  --font-mono: var(--font-mono), "Space Mono", monospace;
-  --font-body: var(--font-body), "Archivo", sans-serif;
+  --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", monospace;
+  --font-body: var(--font-archivo), "Archivo", sans-serif;
 
   /* Zero-Blur Mechanical Shadows */
   --shadow-ink-sm: 4px 4px 0 #0a090d;
