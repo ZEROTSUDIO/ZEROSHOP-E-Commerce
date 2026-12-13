@@ -85,7 +85,7 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
   - [x] **M3.2 — Home Page (`/`):** Diagonal split Hero (`NEW DROP 01`, tilted card + washi tape), Category tiles, New Arrivals grid, Obsidian Limited Drop countdown strip, Best Sellers grid, Lilac Newsletter bar (wired to Supabase)
   - [x] **M3.3 — Shop / Catalog (`/shop`):** Filter sidebar (category, size, color, price, in-stock), sort dropdown, URL query param sync, 3-col grid & pagination
   - [x] **M3.4 — Product Detail (`/products/[slug]`):** Gallery + thumbnails, color swatches, size/variant stock selector, Qty + Add to Cart + wishlist, Details/Shipping/Returns accordions, related items, mobile sticky ATC bar
-  - [ ] **M3.5 — Cart Page (`/cart`):** Line items table, quantity/remove controls, live promo code validation (`ZERO10`, `DROP01VIP`), sticky Order Summary
+  - [x] **M3.5 — Cart Page (`/cart`):** Line items table, quantity/remove controls, live promo code validation (`ZERO10`, `DROP01VIP`), sticky Order Summary
   - [ ] **M3.6 — Checkout (`/checkout`), Midtrans Sandbox Snap & Order Status (`/orders/[code]`):** 1-page checkout, `POST /api/checkout/midtrans`, `POST /api/webhooks/midtrans` (SHA-512 verification + atomic stock deduction), and `/orders/[code]` live status + retry payment
 - [ ] **M4:** Build Admin Dashboard pages (`/admin`, `/admin/products`, `/admin/products/[id]`, `/admin/orders`, `/admin/drops`, `/admin/customers`)
 - [ ] **M5:** End-to-end verification (browse -> add to cart -> Midtrans Sandbox checkout & webhook -> view paid order in Admin -> mark shipped)
