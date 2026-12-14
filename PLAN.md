@@ -87,5 +87,11 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
   - [x] **M3.4 — Product Detail (`/products/[slug]`):** Gallery + thumbnails, color swatches, size/variant stock selector, Qty + Add to Cart + wishlist, Details/Shipping/Returns accordions, related items, mobile sticky ATC bar
   - [x] **M3.5 — Cart Page (`/cart`):** Line items table, quantity/remove controls, live promo code validation (`ZERO10`, `DROP01VIP`), sticky Order Summary
   - [x] **M3.6 — Checkout (`/checkout`), Midtrans Sandbox Snap & Order Status (`/orders/[code]`):** 1-page checkout, `POST /api/checkout/midtrans`, `POST /api/webhooks/midtrans` (SHA-512 verification + atomic stock deduction), and `/orders/[code]` live status + retry payment
-- [ ] **M4:** Build Admin Dashboard pages (`/admin`, `/admin/products`, `/admin/products/[id]`, `/admin/orders`, `/admin/drops`, `/admin/customers`)
+- [ ] **M4:** Admin Dashboard (`/admin/*`)
+  - [x] **M4.1 — Admin Shell & Auth Guard:** Supabase Auth middleware, `/admin/login`, `requireAdminAccess()` helper (with `NEXT_PUBLIC_ADMIN_DEMO_MODE` support), `AdminSidebar` (`248px`) + `AdminTopbar` on `#F4F1FA` canvas
+  - [ ] **M4.2 — Overview (`/admin`):** 4 KPI cards, 7-day Revenue bar chart, Top Selling Merch, Recent Orders table, Low Stock Alerts
+  - [ ] **M4.3 — Products & Editor (`/admin/products`, `/admin/products/new`, `/admin/products/[id]`):** Search, category/stock filters, catalog table, and full product + `XS–XXL` variants/stock editor
+  - [ ] **M4.4 — Orders + Detail Drawer (`/admin/orders`):** Status filter tabs, orders table, slide-over Order Detail Drawer (shipping, items, Midtrans telemetry, tracking/carrier input, `MARK AS SHIPPED` & `REFUND ORDER`)
+  - [ ] **M4.5 — Inventory & Drops (`/admin/drops`):** Obsidian `DROP 01` control panel, upcoming drops, and live Stock Ledger with `+10` / `+25` quick-restock actions
+  - [ ] **M4.6 — Customers & Promos (`/admin/customers`):** Active/scheduled promo code cards (`+ CREATE PROMO`) + segmented Customers Directory (`VIP`, `REPEAT`, `NEW`)
 - [ ] **M5:** End-to-end verification (browse -> add to cart -> Midtrans Sandbox checkout & webhook -> view paid order in Admin -> mark shipped)
