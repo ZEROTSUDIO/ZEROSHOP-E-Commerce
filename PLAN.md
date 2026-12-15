@@ -90,7 +90,7 @@ Merch e-commerce storefront and back-office admin console inspired by **Zerotsud
 - [ ] **M4:** Admin Dashboard (`/admin/*`)
   - [x] **M4.1 — Admin Shell & Auth Guard:** Supabase Auth middleware, `/admin/login`, `requireAdminAccess()` helper (with `NEXT_PUBLIC_ADMIN_DEMO_MODE` support), `AdminSidebar` (`248px`) + `AdminTopbar` on `#F4F1FA` canvas
   - [x] **M4.2 — Overview (`/admin`):** 4 KPI cards, 7-day Revenue bar chart, Top Selling Merch, Recent Orders table, Low Stock Alerts
-  - [ ] **M4.3 — Products & Editor (`/admin/products`, `/admin/products/new`, `/admin/products/[id]`):** Search, category/stock filters, catalog table, and full product + `XS–XXL` variants/stock editor
+  - [x] **M4.3 — Products & Editor (`/admin/products`, `/admin/products/new`, `/admin/products/[id]`):** Search, category/stock filters, catalog table, and full product + `XS–XXL` variants/stock editor
   - [ ] **M4.4 — Orders + Detail Drawer (`/admin/orders`):** Status filter tabs, orders table, slide-over Order Detail Drawer (shipping, items, Midtrans telemetry, tracking/carrier input, `MARK AS SHIPPED` & `REFUND ORDER`)
   - [ ] **M4.5 — Inventory & Drops (`/admin/drops`):** Obsidian `DROP 01` control panel, upcoming drops, and live Stock Ledger with `+10` / `+25` quick-restock actions
   - [ ] **M4.6 — Customers & Promos (`/admin/customers`):** Active/scheduled promo code cards (`+ CREATE PROMO`) + segmented Customers Directory (`VIP`, `REPEAT`, `NEW`)

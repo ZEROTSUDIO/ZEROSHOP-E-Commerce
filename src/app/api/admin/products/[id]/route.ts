@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { assertAdminApiAccess } from "@/lib/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { Database } from "@/types/database";
 import type { AdminProductPayload } from "@/app/api/admin/products/route";
 
 function slugify(input: string): string {
@@ -30,7 +31,7 @@ export async function PATCH(
     const body = (await request.json()) as AdminProductPayload;
     const admin = createAdminClient();
 
-    const updatePayload: Record<string, unknown> = {};
+    const updatePayload: Database["public"]["Tables"]["products"]["Update"] = {};
     if (body.name !== undefined) updatePayload.name = body.name.trim();
     if (body.slug !== undefined) updatePayload.slug = slugify(body.slug);
     if (body.sku !== undefined)
